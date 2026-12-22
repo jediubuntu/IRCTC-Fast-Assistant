@@ -1,0 +1,10 @@
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+*.pem
+*.key
+screenshots/
+.browser-profile/
+node_modules/

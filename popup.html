@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>IRCTC Fast Tatkal Assistant</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <div>
+        <h1>IRCTC Fast Assistant</h1>
+        <p class="sub">Original NGeT • Manual CAPTCHA &amp; Payment</p>
+      </div>
+      <label class="switch" title="Arm / disarm auto-fill on IRCTC tabs">
+        <input type="checkbox" id="enabled" />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <main>
+      <section class="card">
+        <h2>Trip Details</h2>
+        <div class="row2">
+          <label>
+            From (Code or City)
+            <input type="text" id="fromStation" placeholder="VGLJ or Jhansi" />
+          </label>
+          <label>
+            To (Code or City)
+            <input type="text" id="toStation" placeholder="SBC or Bengaluru" />
+          </label>
+        </div>
+
+        <div class="row2">
+          <label>
+            Travel Date
+            <input type="date" id="journeyDate" />
+          </label>
+          <label class="check-inline" style="margin-top: 18px">
+            <input type="checkbox" id="autoTatkalDate" />
+            <span>Auto Tomorrow (Tatkal)</span>
+          </label>
+        </div>
+
+        <div class="row2">
+          <label>
+            Quota
+            <select id="quota">
+              <option value="TATKAL">TATKAL</option>
+              <option value="PREMIUM TATKAL">PREMIUM TATKAL</option>
+              <option value="GENERAL">GENERAL</option>
+              <option value="LADIES">LADIES</option>
+              <option value="LOWER BERTH/SR.CITIZEN">LOWER BERTH/SR.CITIZEN</option>
+            </select>
+          </label>
+          <label>
+            Classes (Priority)
+            <input type="text" id="travelClasses" placeholder="3A,2A" />
+          </label>
+        </div>
+
+        <div class="row2">
+          <label>
+            Train # (blank = auto all)
+            <input type="text" id="trainNumbers" placeholder="e.g. 22692,12628" />
+          </label>
+          <label>
+            Tatkal Trigger (IST)
+            <input type="text" id="tatkalTriggerTime" placeholder="10:00:00" />
+          </label>
+        </div>
+
+        <label class="check-inline">
+          <input type="checkbox" id="waitForTatkalOpen" />
+          <span>Wait on train-list until Tatkal trigger time (10:00:00 IST)</span>
+        </label>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Passengers (Max 4 Tatkal)</h2>
+          <button type="button" id="addPaxBtn" class="btn-mini">+ Add</button>
+        </div>
+        <div id="passengersList"></div>
+      </section>
+
+      <section class="card">
+        <h2>Preferences &amp; Payment</h2>
+        <div class="checks-grid">
+          <label class="check-inline">
+            <input type="checkbox" id="considerAutoUpgrade" />
+            <span>Auto Upgradation</span>
+          </label>
+          <label class="check-inline">
+            <input type="checkbox" id="bookOnlyConfirmBerths" />
+            <span>Confirm Berths Only</span>
+          </label>
+          <label class="check-inline">
+            <input type="checkbox" id="allowRac" />
+            <span>Allow RAC</span>
+          </label>
+          <label class="check-inline">
+            <input type="checkbox" id="allowWaitlist" />
+            <span>Allow Waitlist</span>
+          </label>
+          <label class="check-inline">
+            <input type="checkbox" id="autoClickContinue" />
+            <span>Auto-click Continue</span>
+          </label>
+        </div>
+
+        <div class="row2" style="margin-top: 8px">
+          <label>
+            Payment Mode
+            <select id="paymentMode">
+              <option value="UPI">BHIM/UPI (₹20 + GST)</option>
+              <option value="CARD">Cards / NetBanking</option>
+            </select>
+          </label>
+          <label>
+            Travel Insurance
+            <select id="travelInsurance">
+              <option value="yes">Yes (₹0.45)</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Optional Login Autofill (Stored Locally)</h2>
+        <div class="row2">
+          <label>
+            IRCTC Username
+            <input type="text" id="username" autocomplete="off" placeholder="Optional" />
+          </label>
+          <label>
+            IRCTC Password
+            <input type="password" id="password" autocomplete="off" placeholder="Optional" />
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <footer class="actions">
+      <button type="button" id="saveBtn" class="btn-secondary">Save Settings</button>
+      <button type="button" id="openIrctcBtn" class="btn-primary">Save &amp; Open IRCTC</button>
+    </footer>
+    <div id="statusMsg" class="status-msg"></div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

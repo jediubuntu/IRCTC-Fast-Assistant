@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "IRCTC Fast Tatkal Assistant (NGeT)",
+  "version": "1.0.0",
+  "description": "Configurable autofill helper for Original IRCTC NGeT (3A/2A, Master List, preferences, BHIM/UPI) with manual CAPTCHA, Continue, and Payment handoff.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://www.irctc.co.in/*"],
+  "action": {
+    "default_title": "IRCTC Fast Tatkal Assistant",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.irctc.co.in/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
