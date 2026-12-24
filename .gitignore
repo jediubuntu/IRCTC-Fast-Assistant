@@ -7,4 +7,5 @@ Thumbs.db
 *.key
 screenshots/
 .browser-profile/
+memory-bank/
 node_modules/

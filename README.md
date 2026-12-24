@@ -63,6 +63,7 @@ A lightweight, configurable **Manifest V3 Chrome Extension** for Original IRCTC 
 | `manifest.json` | Manifest V3 extension definition (`storage`, `activeTab`, `irctc.co.in`) |
 | `popup.html` / `popup.css` / `popup.js` | Configurable settings popup with instant `chrome.storage.local` auto-save |
 | `content.js` | Original IRCTC NGeT autofill logic, Tatkal countdown, exact-date check, and HUD alerts |
+| `skills/indian-train-finder/SKILL.md` | Agent skill for finding top 3 direct & 2-train split Indian Railways options (buffers, RAC/1A, chart prep, Tatkal backup) |
 
 ---
 
