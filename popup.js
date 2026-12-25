@@ -14,6 +14,7 @@ const DEFAULT_CONFIG = {
   allowRac: true,
   allowWaitlist: false,
   autoClickContinue: false,
+  reservationChoice: '',
   paymentMode: 'UPI',
   travelInsurance: 'yes',
   username: '',
@@ -124,6 +125,7 @@ function collectConfig() {
     allowRac: $('allowRac').checked,
     allowWaitlist: $('allowWaitlist').checked,
     autoClickContinue: $('autoClickContinue').checked,
+    reservationChoice: $('reservationChoice').value,
     paymentMode: $('paymentMode').value,
     travelInsurance: $('travelInsurance').value,
     username: $('username').value.trim(),
@@ -149,6 +151,7 @@ function applyConfigToUi(cfg) {
   $('allowRac').checked = Boolean(cfg.allowRac);
   $('allowWaitlist').checked = Boolean(cfg.allowWaitlist);
   $('autoClickContinue').checked = Boolean(cfg.autoClickContinue);
+  $('reservationChoice').value = cfg.reservationChoice || '';
   $('paymentMode').value = cfg.paymentMode || 'UPI';
   $('travelInsurance').value = cfg.travelInsurance || 'yes';
   $('username').value = cfg.username || '';

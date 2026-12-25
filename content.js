@@ -656,6 +656,48 @@ async function handlePassengerDetails(cfg) {
   if (cfg.considerAutoUpgrade) setCheckboxByText('Consider for Auto Upgradation', true);
   if (cfg.bookOnlyConfirmBerths) setCheckboxByText('Book only if confirm berths are allotted', true);
 
+  // Reservation Choice (e.g., Book only if at least 1 lower berth is allotted)
+  if (cfg.reservationChoice) {
+    const choiceRxMap = {
+      '1_LB': /at least 1 lower berth/i,
+      '2_LB': /2 lower berths/i,
+      SAME_COACH: /all berths are allotted in same coach/i,
+    };
+    const choiceRx = choiceRxMap[cfg.reservationChoice];
+    if (choiceRx) {
+      const nativeSelect = Array.from(document.querySelectorAll('select')).find((sel) => {
+        if (!isVisible(sel)) return false;
+        return Array.from(sel.options).some((opt) => choiceRx.test(opt.text || ''));
+      });
+      if (nativeSelect) {
+        const opt = Array.from(nativeSelect.options).find((o) => choiceRx.test(o.text || ''));
+        if (opt && nativeSelect.value !== opt.value) {
+          nativeSelect.value = opt.value;
+          nativeSelect.dispatchEvent(new Event('change', { bubbles: true }));
+          await sleep(150);
+        }
+      } else {
+        const dd = Array.from(document.querySelectorAll('p-dropdown, .ui-dropdown')).find((el) => {
+          if (!isVisible(el)) return false;
+          const ctx = el.closest('div, section')?.innerText || '';
+          return /Reservation Choice/i.test(ctx) || /allotted in same coach|lower berth/i.test(el.innerText || '');
+        });
+        if (dd) {
+          const trigger = dd.querySelector('.ui-dropdown, .ui-dropdown-trigger, [role="button"]') || dd;
+          trigger.click();
+          const opt = await waitForSelector(() => {
+            const items = Array.from(document.querySelectorAll('li[role="option"], .ui-dropdown-item, p-dropdownitem li'));
+            return items.find((li) => isVisible(li) && choiceRx.test(li.innerText || ''));
+          }, 2500);
+          if (opt) {
+            opt.click();
+            await sleep(200);
+          }
+        }
+      }
+    }
+  }
+
   // Travel Insurance
   const insRx = cfg.travelInsurance === 'no' ? /No, I don't want travel insurance/i : /Yes, and I accept/i;
   const insEl = Array.from(document.querySelectorAll('label, span')).find((el) => isVisible(el) && insRx.test(el.innerText || ''));

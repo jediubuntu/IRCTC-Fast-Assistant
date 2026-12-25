@@ -112,12 +112,24 @@
 
         <div class="row2" style="margin-top: 8px">
           <label>
+            Reservation Choice
+            <select id="reservationChoice">
+              <option value="">None (Any berth)</option>
+              <option value="1_LB">At least 1 lower berth</option>
+              <option value="2_LB">2 lower berths</option>
+              <option value="SAME_COACH">All berths in same coach</option>
+            </select>
+          </label>
+          <label>
             Payment Mode
             <select id="paymentMode">
               <option value="UPI">BHIM/UPI (₹20 + GST)</option>
               <option value="CARD">Cards / NetBanking</option>
             </select>
           </label>
+        </div>
+
+        <div class="row2" style="margin-top: 8px">
           <label>
             Travel Insurance
             <select id="travelInsurance">
