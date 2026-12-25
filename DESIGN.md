@@ -8,22 +8,22 @@ Baseline: **Apple Human Interface Guidelines (Layout)** + **Material Design 3 (C
 - **Spacing scale (4pt/8pt):** `4px` (`--space-1`), `8px` (`--space-2`), `12px` (`--space-3`), `16px` (`--space-4`), `20px` (`--space-5`).
 - **Regions:** Sticky translucent header → scrollable grouped inset cards (`max-height: 468px`) → sticky bottom action bar + live status line.
 
-## Color & Elevation Tokens (Dark Mode)
+## Color & Elevation Tokens (Light Mode)
 | Token | Value | Role |
 | --- | --- | --- |
-| `--bg-canvas` | `#0d0e12` | Base viewport canvas |
-| `--bg-surface` | `#171920` | Grouped inset card (`surface-container`) |
-| `--bg-input` | `#0f1116` | Input & nested passenger item |
-| `--bg-bar` | `rgba(23, 25, 32, 0.86)` | Translucent top/bottom bars |
-| `--border-subtle` | `rgba(255, 255, 255, 0.08)` | Hairline separators |
-| `--border-strong` | `rgba(255, 255, 255, 0.16)` | Control borders |
-| `--text-primary` | `#f5f7fa` | Primary text & values |
-| `--text-secondary` | `#9ca3af` | Labels & subtitles |
-| `--text-section` | `#7dd3fc` | Section headers |
-| `--accent-primary` | `#f97316` | Primary CTA (`Save & Open IRCTC`) |
-| `--accent-blue` | `#38bdf8` | Focus ring & active highlights |
-| `--accent-green` | `#22c55e` | Armed toggle & saved status |
-| `--accent-danger` | `#ef4444` | Destructive action (`Remove`) |
+| `--bg-canvas` | `#f2f2f7` | Apple System Grouped light canvas |
+| `--bg-surface` | `#ffffff` | Grouped inset card (`surface-container-lowest`) |
+| `--bg-input` | `#f8f9fb` | Input & nested passenger item |
+| `--bg-bar` | `rgba(255, 255, 255, 0.88)` | Translucent top/bottom bars |
+| `--border-subtle` | `rgba(15, 23, 42, 0.08)` | Hairline separators |
+| `--border-strong` | `rgba(15, 23, 42, 0.16)` | Control borders |
+| `--text-primary` | `#0f172a` | Primary text & values |
+| `--text-secondary` | `#475569` | Labels & subtitles |
+| `--text-section` | `#0369a1` | Section headers |
+| `--accent-primary` | `#ea580c` | Primary CTA (`Save & Open IRCTC`) |
+| `--accent-blue` | `#0284c7` | Focus ring & active highlights |
+| `--accent-green` | `#16a34a` | Armed toggle & saved status |
+| `--accent-danger` | `rgba(220, 38, 38, 0.10)` | Destructive action (`Remove`) |
 
 ## Typography
 - **Font stack:** `-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif`

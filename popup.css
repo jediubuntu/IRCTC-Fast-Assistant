@@ -1,25 +1,25 @@
 :root {
-  --bg-canvas: #0d0e12;
-  --bg-surface: #171920;
-  --bg-input: #0f1116;
-  --bg-bar: rgba(23, 25, 32, 0.86);
-  --bg-tonal: rgba(255, 255, 255, 0.08);
-  --bg-tonal-hover: rgba(255, 255, 255, 0.14);
+  --bg-canvas: #f2f2f7;
+  --bg-surface: #ffffff;
+  --bg-input: #f8f9fb;
+  --bg-bar: rgba(255, 255, 255, 0.88);
+  --bg-tonal: rgba(15, 23, 42, 0.06);
+  --bg-tonal-hover: rgba(15, 23, 42, 0.10);
 
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
 
-  --text-primary: #f5f7fa;
-  --text-secondary: #9ca3af;
-  --text-section: #7dd3fc;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-section: #0369a1;
 
-  --accent-primary: #f97316;
-  --accent-primary-hover: #ea580c;
-  --accent-blue: #38bdf8;
-  --accent-blue-soft: rgba(56, 189, 248, 0.18);
-  --accent-green: #22c55e;
-  --accent-danger: rgba(239, 68, 68, 0.16);
-  --accent-danger-text: #fca5a5;
+  --accent-primary: #ea580c;
+  --accent-primary-hover: #c2410c;
+  --accent-blue: #0284c7;
+  --accent-blue-soft: rgba(2, 132, 199, 0.14);
+  --accent-green: #16a34a;
+  --accent-danger: rgba(220, 38, 38, 0.10);
+  --accent-danger-text: #b91c1c;
 
   --space-1: 4px;
   --space-2: 8px;
@@ -101,12 +101,12 @@ main::-webkit-scrollbar-track {
 }
 
 main::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(15, 23, 42, 0.18);
   border-radius: var(--radius-pill);
 }
 
 main::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(15, 23, 42, 0.30);
 }
 
 /* Inset Grouped Cards */
@@ -115,6 +115,7 @@ main::-webkit-scrollbar-thumb:hover {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: var(--space-3) var(--space-4);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
 .card h2 {
@@ -188,7 +189,7 @@ select:disabled {
 
 input:hover:not(:disabled),
 select:hover:not(:disabled) {
-  border-color: rgba(255, 255, 255, 0.28);
+  border-color: rgba(15, 23, 42, 0.30);
 }
 
 input:focus,
@@ -196,10 +197,11 @@ select:focus {
   outline: none;
   border-color: var(--accent-blue);
   box-shadow: 0 0 0 3px var(--accent-blue-soft);
+  background: #ffffff;
 }
 
 input::placeholder {
-  color: rgba(156, 163, 175, 0.55);
+  color: rgba(71, 85, 105, 0.6);
 }
 
 /* Checkboxes */
@@ -260,7 +262,7 @@ input::placeholder {
 .btn-mini {
   background: var(--accent-blue-soft);
   color: var(--accent-blue);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  border: 1px solid rgba(2, 132, 199, 0.25);
   border-radius: var(--radius-sm);
   padding: 4px 10px;
   font-size: 11.5px;
@@ -270,7 +272,7 @@ input::placeholder {
 }
 
 .btn-mini:hover {
-  background: rgba(56, 189, 248, 0.26);
+  background: rgba(2, 132, 199, 0.22);
 }
 
 .btn-remove {
@@ -286,7 +288,7 @@ input::placeholder {
 }
 
 .btn-remove:hover {
-  background: rgba(239, 68, 68, 0.28);
+  background: rgba(220, 38, 38, 0.18);
 }
 
 /* Sticky Bottom Action Bar */
@@ -368,7 +370,7 @@ input::placeholder {
   position: absolute;
   cursor: pointer;
   inset: 0;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(15, 23, 42, 0.18);
   border-radius: var(--radius-pill);
   transition: background-color var(--ease);
 }
